@@ -89,7 +89,7 @@ Technews_php/
 
 ## Author
 
-**Navadeep**  
+**Brunda M**  
 Chanakya University  
 Web Technologies Coursework Project
 
