@@ -1,98 +1,53 @@
-# TECHNEWS – PHP/MySQL News Portal
+# TechNews Portal (PHP & MySQL)
 
-A student web development project created as part of the Web Technologies coursework at Chanakya University.
+Web Technologies Coursework Project — Chanakya University.
 
-## Project Overview
+## About the Project
 
-TechNews is a simple news portal where users can browse and search for articles. Registered users can log in, while administrators can manage news articles through an admin dashboard.
+TechNews is a dynamic news publishing website built using core PHP and MySQL. Visitors can browse published articles and search by keyword, registered users can log in to view their profile, and administrators can create, edit, and delete news articles.
 
-## Technologies Used
+## Tech Stack
 
-- HTML5
-- CSS3
-- Bootstrap
 - PHP
 - MySQL
-- XAMPP
-- Visual Studio Code
+- HTML & CSS
+- Bootstrap
+- XAMPP (Apache & MySQL)
 
-## Main Features
+## Features
 
-### User Section
-- News homepage
-- Article reading page
-- News search
-- User registration
-- User login and logout
-- User profile
+- **Public Pages:** Homepage with latest news, full article view, and keyword search.
+- **User Accounts:** Registration with password hashing, login/logout, and user profile page.
+- **Admin Panel:** Protected dashboard to add, edit, and delete news articles.
 
-### Admin Section
-- Admin dashboard
-- Add news articles
-- View articles
-- Edit articles
-- Delete articles
+## How to Run Locally (XAMPP)
 
-## Installation (XAMPP / Windows)
+1. Start **Apache** and **MySQL** from the XAMPP Control Panel.
+2. Copy the project folder to `C:\xampp\htdocs\mysite\TechNews_php`.
+3. Open `http://localhost/phpmyadmin/` and create a database named `news_interface`.
+4. Import `database.sql` into `news_interface`.
+5. Verify database credentials in `app/config/database.php` (`host = 127.0.0.1`, `user = root`, `password = ""`).
+6. Open `http://localhost/mysite/TechNews_php/public/` in your browser.
 
-1. Install and open XAMPP.
-2. Start Apache and MySQL.
-3. Place the project folder inside:
+## Enabling Admin Access
 
-   `C:\xampp\htdocs\mysite\Technews_php`
+1. Register a new account on the website.
+2. In phpMyAdmin (`news_interface` → SQL tab), run:
+   ```sql
+   UPDATE users SET role='admin' WHERE email='your-email@example.com';
+   ```
+3. Log in again and open `http://localhost/mysite/TechNews_php/public/admin/`.
 
-4. Open phpMyAdmin:
+## Folder Layout
 
-   `http://localhost/phpmyadmin/`
-
-5. Select the `news_interface` database and import `database.sql`.
-6. Check the database settings in `app/config/database.php`.
-7. Open the project in your browser:
-
-   `http://localhost/mysite/Technews_php/public/`
-
-## Admin Setup
-
-1. Register an account through the website.
-2. Open phpMyAdmin and select `news_interface`.
-3. Open the SQL tab and run the following query, replacing the email with your registered email:
-
-   `UPDATE users SET role='admin' WHERE email='your-email@example.com';`
-
-4. Log in again and visit:
-
-   `http://localhost/mysite/Technews_php/public/admin/`
-
-## Project Structure
-
-```text
-Technews_php/
-├── app/
-│   ├── config/
-│   └── views/
-├── public/
-│   ├── admin/
-│   ├── assets/
-│   ├── uploads/
-│   └── PHP pages
-├── database.sql
-├── README.md
-└── .gitignore
-```
-
-## Security Notes
-
-- User passwords are stored using password hashing.
-- Admin article actions require administrator access.
-- CSRF tokens are used for protected actions.
-- Database credentials should not be published in a public repository.
+- `app/config/` — Database connection and session/CSRF helpers
+- `app/views/` — Shared header and footer templates
+- `public/` — Public pages (`index.php`, `article.php`, `search.php`, `login.php`, `register.php`, `profile.php`)
+- `public/admin/` — Admin CRUD pages (`index.php`, `create.php`, `edit.php`, `delete.php`)
+- `database.sql` — MySQL schema
 
 ## Author
 
 **Brunda M**  
 Chanakya University  
-Web Technologies Coursework Project
-
-## Project Status
-
-The main website, user registration, login and article management operations have been tested locally. Other coursework requirements should be checked separately before final submission.
+Web Technologies Coursework
